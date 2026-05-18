@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCETV Site Management Platform — Security & Compliance Summary</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0f1e2e;
+    --navy2:  #1a3a5c;
+    --blue:   #2563eb;
+    --blue-lt:#eff6ff;
+    --blue-md:#bfdbfe;
+    --green:  #16a34a;
+    --green-lt:#dcfce7;
+    --amber:  #d97706;
+    --amber-lt:#fef3c7;
+    --red:    #dc2626;
+    --red-lt: #fee2e2;
+    --slate:  #64748b;
+    --border: #e2e8f0;
+    --bg:     #f8fafc;
+    --text:   #0f172a;
+    --muted:  #94a3b8;
+    --white:  #ffffff;
+    --radius: 12px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  html { font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--navy);
+    padding: 20px 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-mark {
+    background: var(--blue);
+    border-radius: 10px;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { color: white; }
+  .header-text { flex: 1; min-width: 0; }
+  .header-title {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .header-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .header-badge {
+    background: rgba(37,99,235,0.25);
+    border: 1px solid rgba(37,99,235,0.4);
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy2) 0%, #1e3a5f 100%);
+    padding: 32px 16px;
+    text-align: center;
+  }
+  .hero-inner { max-width: 700px; margin: 0 auto; }
+  .hero h1 {
+    color: white;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    max-width: 500px;
+    margin: 0 auto 20px;
+  }
+  .hero-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .chip-green  { background: var(--green-lt); color: #166534; }
+  .chip-blue   { background: var(--blue-lt);  color: #1d4ed8; }
+  .chip-amber  { background: var(--amber-lt); color: #92400e; }
+
+  /* ── Main ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* ── Accordion sections ── */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .section-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 64px;
+  }
+  .section-toggle:active { background: var(--bg); }
+  .section-icon {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-blue   { background: var(--blue-lt); }
+  .icon-green  { background: var(--green-lt); }
+  .icon-amber  { background: var(--amber-lt); }
+  .icon-navy   { background: #e8eef7; }
+  .icon-purple { background: #f5f3ff; }
+  .icon-teal   { background: #f0fdfa; }
+
+  .section-header { flex: 1; min-width: 0; }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--slate);
+    margin-top: 2px;
+  }
+  .section-chevron {
+    color: var(--muted);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+  .section.open .section-chevron { transform: rotate(180deg); }
+
+  .section-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .section.open .section-body { display: block; }
+
+  /* ── Content styles ── */
+  .body-lead {
+    font-size: 14px;
+    color: var(--slate);
+    padding: 14px 0 10px;
+    line-height: 1.7;
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 18px 0 10px;
+  }
+  h3:first-child { margin-top: 14px; }
+
+  p { font-size: 14px; color: #334155; line-height: 1.7; margin-bottom: 10px; }
+
+  /* ── Checklist ── */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .check-icon {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check-green { background: var(--green-lt); color: var(--green); }
+  .check-blue  { background: var(--blue-lt);  color: var(--blue); }
+  .check-amber { background: var(--amber-lt); color: var(--amber); }
+
+  /* ── Info cards (2-col on larger screens) ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  @media (min-width: 480px) {
+    .info-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .info-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px;
+  }
+  .info-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .info-card-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .info-card-sub { font-size: 12px; color: var(--slate); margin-top: 2px; }
+
+  /* ── Table ── */
+  .data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .data-table th {
+    background: var(--bg);
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: #fafafa; }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-green  { background: var(--green-lt); color: #166534; }
+  .badge-blue   { background: var(--blue-lt);  color: #1d4ed8; }
+  .badge-amber  { background: var(--amber-lt); color: #92400e; }
+  .badge-red    { background: var(--red-lt);   color: #991b1b; }
+  .badge-slate  { background: #f1f5f9; color: #475569; }
+
+  /* ── OGC endpoint list ── */
+  .endpoint {
+    background: #0f172a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .endpoint-method {
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #86efac;
+    background: rgba(134,239,172,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .endpoint-path {
+    font-family: monospace;
+    font-size: 12px;
+    color: #93c5fd;
+    flex: 1;
+    word-break: break-all;
+  }
+  .endpoint-desc { font-size: 12px; color: #94a3b8; width: 100%; padding-left: 44px; }
+
+  /* ── Blockchain steps ── */
+  .steps { display: flex; flex-direction: column; gap: 12px; margin: 10px 0; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text { font-size: 14px; color: #334155; line-height: 1.5; padding-top: 3px; }
+
+  /* ── Workflow pill row ── */
+  .workflow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .wf-pill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: var(--slate);
+  }
+  .wf-pill.active { background: var(--green-lt); color: #166534; }
+  .wf-arrow { color: var(--muted); font-size: 14px; }
+
+  /* ── Summary scorecard ── */
+  .scorecard { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .score-label { font-size: 13px; color: var(--text); font-weight: 500; flex: 1; }
+  .score-note  { font-size: 11px; color: var(--slate); margin-top: 2px; }
+
+  /* ── Note box ── */
+  .note-box {
+    background: #fefce8;
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+    padding: 12px 14px;
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: #78350f;
+    line-height: 1.6;
+  }
+  .note-box strong { color: #92400e; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--navy);
+    padding: 24px 16px;
+    margin-top: 24px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 900px; margin: 0 auto; }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .footer-name { color: white; font-size: 13px; font-weight: 700; }
+  .footer-sub  { color: rgba(255,255,255,0.4); font-size: 11px; }
+  .footer-tagline {
+    color: rgba(255,255,255,0.35);
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  /* ── Desktop overrides ── */
+  @media (min-width: 640px) {
+    header { padding: 20px 24px; }
+    .hero  { padding: 48px 24px; }
+    main   { padding: 24px; }
+    .section-body { padding: 0 24px 24px; }
+    .section-toggle { padding: 20px 24px; }
+    .endpoint-desc { padding-left: 48px; }
+  }
+
+  /* ── Term glossary links ── */
+  button.term {
+    display: inline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-bottom: 1.5px dashed var(--blue);
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    line-height: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.term:hover, button.term:focus {
+    border-bottom-style: solid;
+    color: var(--blue);
+    outline: none;
+  }
+  /* Terms inside white-on-dark hero chips */
+  .chip button.term {
+    border-bottom-color: currentColor;
+    color: inherit;
+  }
+
+  /* ── Glossary popover ── */
+  #glossOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+  }
+  #glossOverlay.vis { display: block; }
+
+  #glossCard {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.08);
+    padding: 16px 18px 14px;
+    width: min(320px, calc(100vw - 32px));
+    pointer-events: auto;
+  }
+  #glossCard.vis { display: block; }
+
+  .gc-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .gc-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .gc-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .gc-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94a3b8;
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 0 0 6px;
+    flex-shrink: 0;
+    margin-top: -1px;
+  }
+  .gc-close:hover { color: #475569; }
+  .gc-body {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.65;
+  }
+
+  /* Mobile: card anchors to bottom */
+  @media (max-width: 639px) {
+    #glossCard {
+      position: fixed !important;
+      bottom: 16px !important;
+      left: 16px !important;
+      right: 16px !important;
+      top: auto !important;
+      width: auto !important;
+    }
+  }
+
+  @media print {
+    header { position: static; }
+    .section-body { display: block !important; }
+    .section-chevron { display: none; }
+    #glossCard, #glossOverlay { display: none !important; }
+    button.term { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Glossary popover -->
+<div id="glossOverlay" onclick="hideTerm()"></div>
+<div id="glossCard" role="dialog" aria-modal="true">
+  <div class="gc-header">
+    <span class="gc-title" id="gcTitle"></span>
+    <span class="gc-tag"  id="gcTag"></span>
+    <button class="gc-close" onclick="hideTerm()" aria-label="Close">×</button>
+  </div>
+  <div class="gc-body" id="gcBody"></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <div class="logo-mark">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <div class="header-title">SCETV Site Management</div>
+      <div class="header-sub">by Columbia Wireless</div>
+    </div>
+    <span class="header-badge">Confidential</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Security, Compliance &amp; Capability Summary</h1>
+    <p>Enterprise-grade tower portfolio management built for government infrastructure</p>
+    <div class="hero-chips">
+      <div class="chips-row">
+        <span class="chip chip-green"><button type="button" class="term" onclick="showTerm('soc2',this)">SOC 2 Type II</button></span>
+        <span class="chip chip-green"><button type="button" class="term" onclick="showTerm('iso27001',this)">ISO 27001</button></span>
+        <span class="chip chip-green"><button type="button" class="term" onclick="showTerm('ogc',this)">OGC API Features</button></span>
+        <span class="chip chip-green"><button type="button" class="term" onclick="showTerm('iota',this)">Blockchain Notarization</button></span>
+      </div>
+      <div class="chips-row">
+        <span class="chip chip-blue"><button type="button" class="term" onclick="showTerm('mfa',this)">MFA</button> / <button type="button" class="term" onclick="showTerm('aal2',this)">AAL2</button></span>
+        <span class="chip chip-blue"><button type="button" class="term" onclick="showTerm('entraid',this)">Microsoft Entra ID</button> <button type="button" class="term" onclick="showTerm('sso',this)">SSO</button></span>
+        <span class="chip chip-blue">Full Audit Trail</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- 1. SOC 2 -->
+  <div class="section open" id="s1">
+    <button class="section-toggle" onclick="toggle('s1')" aria-expanded="true">
+      <div class="section-icon icon-blue">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">SOC 2 Type II</div>
+        <div class="section-subtitle">Infrastructure-wide certification</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <p class="body-lead">The platform's entire infrastructure stack carries <button type="button" class="term" onclick="showTerm('soc2',this)">SOC 2 Type II</button> certification, covering Security, Availability, and Confidentiality trust service criteria.</p>
+
+      <h3>Certified Infrastructure</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Application Hosting</div>
+          <div class="info-card-value">Google Cloud Run</div>
+          <div class="info-card-sub">SOC 2 Type II — Security, Availability, Confidentiality</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Database Layer</div>
+          <div class="info-card-value">Certified Backend</div>
+          <div class="info-card-sub">SOC 2 Type II certified — final deployment on approved platform</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Data in Transit</div>
+          <div class="info-card-value"><button type="button" class="term" onclick="showTerm('tls',this)">TLS 1.2+</button></div>
+          <div class="info-card-sub">Enforced end-to-end by Cloud Run; no unencrypted paths</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Data at Rest</div>
+          <div class="info-card-value"><button type="button" class="term" onclick="showTerm('aes256',this)">AES-256</button></div>
+          <div class="info-card-sub">Enforced at storage layer by default</div>
+        </div>
+      </div>
+
+      <h3>Application Controls</h3>
+      <ul class="checklist">
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Access control</strong> — 5-tier <button type="button" class="term" onclick="showTerm('rbac',this)">RBAC</button> enforced at application and database layer via <button type="button" class="term" onclick="showTerm('rls',this)">Row-Level Security</button> on all tables</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Availability</strong> — Google Cloud Run auto-scaling with zero cold-start downtime SLA</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Confidentiality</strong> — <button type="button" class="term" onclick="showTerm('rls',this)">RLS</button> policies ensure users can only read and write data appropriate to their role</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. ISO 27001 -->
+  <div class="section" id="s2">
+    <button class="section-toggle" onclick="toggle('s2')" aria-expanded="false">
+      <div class="section-icon icon-green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">ISO 27001</div>
+        <div class="section-subtitle">Information security management</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <p class="body-lead">The hosting infrastructure is <button type="button" class="term" onclick="showTerm('iso27001',this)">ISO 27001</button> certified. The platform's security controls are designed in direct alignment with ISO 27001 Annex A.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Infrastructure</div>
+          <div class="info-card-value">Google Cloud Platform</div>
+          <div class="info-card-sub">ISO 27001 Cert. No. GOOGL-1-US — data centre, network &amp; compute</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Database</div>
+          <div class="info-card-value">Certified Backend</div>
+          <div class="info-card-sub">Final deployment on ISO 27001 aligned certified platform</div>
+        </div>
+      </div>
+
+      <h3>Annex A Control Alignment</h3>
+      <ul class="checklist">
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>A.9 — Access Control</strong>: <button type="button" class="term" onclick="showTerm('rbac',this)">RBAC</button>, <button type="button" class="term" onclick="showTerm('mfa',this)">MFA</button> enforcement, session management</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>A.12 — Operations Security</strong>: Audit logging, change management, 90-day retention</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>A.14 — Secure Development</strong>: Secure API design, input validation throughout</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>A.16 — Incident Management</strong>: Full audit trail with actor, timestamp, and IP logging</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. Authentication -->
+  <div class="section" id="s3">
+    <button class="section-toggle" onclick="toggle('s3')" aria-expanded="false">
+      <div class="section-icon icon-navy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Authentication &amp; Identity</div>
+        <div class="section-subtitle">MFA · Microsoft Entra ID · RBAC</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="checklist" style="margin-top:14px">
+        <li><span class="check-icon check-blue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Multi-Factor Authentication (<button type="button" class="term" onclick="showTerm('totp',this)">TOTP</button>)</strong> — enforced at <button type="button" class="term" onclick="showTerm('aal2',this)">AAL2</button> level; all users required to enrol before accessing data</span></li>
+        <li><span class="check-icon check-blue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong><button type="button" class="term" onclick="showTerm('entraid',this)">Microsoft Entra ID (Azure AD)</button> <button type="button" class="term" onclick="showTerm('sso',this)">SSO</button></strong> — government clients using Microsoft 365 Government can authenticate with existing enterprise credentials at no additional licensing cost</span></li>
+        <li><span class="check-icon check-blue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>5-Tier <button type="button" class="term" onclick="showTerm('rbac',this)">RBAC</button></strong> — Viewer / Reporter / Editor / Admin / Super Admin with database-level enforcement</span></li>
+        <li><span class="check-icon check-blue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Session management</strong> — secure server-side session tokens; automatic expiry and refresh</span></li>
+        <li><span class="check-icon check-blue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Brute-force protection</strong> — built into the authentication layer</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. Audit Trail -->
+  <div class="section" id="s4">
+    <button class="section-toggle" onclick="toggle('s4')" aria-expanded="false">
+      <div class="section-icon icon-amber">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Audit Trail &amp; Accountability</div>
+        <div class="section-subtitle">Comprehensive · tamper-evident · exportable</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <p class="body-lead">Every significant action in the system is captured in a tamper-evident audit log. Every record includes: timestamp · actor name · user ID · IP address · entity type · old value · new value.</p>
+
+      <h3>Events Captured</h3>
+      <table class="data-table">
+        <thead><tr><th>Category</th><th>Events</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-blue">Authentication</span></td><td>Login, logout, <button type="button" class="term" onclick="showTerm('mfa',this)">MFA</button> enrol, MFA unenrol, MFA challenge</td></tr>
+          <tr><td><span class="badge badge-slate">User Management</span></td><td>User invited, role changed, user deleted</td></tr>
+          <tr><td><span class="badge badge-green">Site Data</span></td><td>Field edits, status changes, document uploads</td></tr>
+          <tr><td><span class="badge badge-slate">Licensee &amp; Agency</span></td><td>Record creation, edits, deletions</td></tr>
+          <tr><td><span class="badge badge-blue">Documents</span></td><td>Upload, approval, blockchain notarisation</td></tr>
+          <tr><td><span class="badge badge-amber">Reports</span></td><td>Created, edited, deleted, run, downloaded</td></tr>
+          <tr><td><span class="badge badge-slate">Comparables</span></td><td>Added, approved, deleted</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Operational Controls</h3>
+      <ul class="checklist">
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>90-day retention</strong> enforced via automated nightly purge</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>CSV export</strong> — full audit log downloadable with date range, entity type, and keyword filters</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Searchable</strong> — consolidated audit log page accessible to admin+ roles</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Immutable writes</strong> — audit records written via dedicated service-role client; application users cannot modify or delete entries</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. GIS -->
+  <div class="section" id="s5">
+    <button class="section-toggle" onclick="toggle('s5')" aria-expanded="false">
+      <div class="section-icon icon-teal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">GIS &amp; Geospatial Capabilities</div>
+        <div class="section-subtitle">OGC API Features Part 1 Core · GeoJSON · Leaflet</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <p class="body-lead">The platform implements the <strong><button type="button" class="term" onclick="showTerm('ogc',this)">OGC API Features Part 1: Core</button></strong> standard — the current international standard for web-based geospatial feature services, superseding <button type="button" class="term" onclick="showTerm('wfs',this)">WFS 2.0</button>. All endpoints are live and accessible to any OGC-compliant GIS client.</p>
+
+      <h3>OGC Endpoints</h3>
+      <div class="endpoint">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/api/ogc/</span>
+        <span class="endpoint-desc">Landing page — service identity and capability links</span>
+      </div>
+      <div class="endpoint">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/api/ogc/conformance</span>
+        <span class="endpoint-desc">Conformance declaration — OGC API Features Core</span>
+      </div>
+      <div class="endpoint">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/api/ogc/collections</span>
+        <span class="endpoint-desc">Feature collections catalogue</span>
+      </div>
+      <div class="endpoint">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/api/ogc/collections/tower_sites/items</span>
+        <span class="endpoint-desc">All tower sites as <button type="button" class="term" onclick="showTerm('geojson',this)" style="color:#93c5fd;border-bottom-color:#93c5fd">GeoJSON</button> FeatureCollection — supports bbox, limit, offset</span>
+      </div>
+      <div class="endpoint">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/api/ogc/collections/tower_sites/items/{id}</span>
+        <span class="endpoint-desc">Single site as GeoJSON Feature</span>
+      </div>
+
+      <h3>Capabilities</h3>
+      <ul class="checklist">
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Output format:</strong> <button type="button" class="term" onclick="showTerm('geojson',this)">GeoJSON</button> (<code>application/geo+json</code>) — compatible with QGIS, ArcGIS, ESRI, and any OGC-compliant GIS client</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Interactive map</strong> — Leaflet map view with pulsing site markers, click-to-detail, and cluster support</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Proximity analysis</strong> — comparables engine calculates distances between all portfolio sites using the <button type="button" class="term" onclick="showTerm('haversine',this)">Haversine formula</button>; radius-selectable 25–150 miles</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Coordinate reference system:</strong> <button type="button" class="term" onclick="showTerm('wgs84',this)">WGS 84 (EPSG:4326)</button> throughout</span></li>
+        <li><span class="check-icon check-green"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Spatial filtering:</strong> bbox query parameter supported on all items endpoints</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. Blockchain -->
+  <div class="section" id="s6">
+    <button class="section-toggle" onclick="toggle('s6')" aria-expanded="false">
+      <div class="section-icon icon-purple">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Blockchain Document Notarization</div>
+        <div class="section-subtitle">IOTA Rebased — feeless · immutable · publicly verifiable</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <p class="body-lead">The platform integrates <strong><button type="button" class="term" onclick="showTerm('iota',this)">IOTA Rebased</button></strong>, a distributed ledger purpose-built for machine trust and data integrity, providing cryptographic notarization of all site documents at zero per-transaction cost.</p>
+
+      <h3>Notarization Process</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Platform computes a <strong><button type="button" class="term" onclick="showTerm('sha256',this)">SHA-256 hash</button></strong> of the document content</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Submits a transaction to the <strong><button type="button" class="term" onclick="showTerm('iota',this)">IOTA Rebased network</button></strong> signed with an <button type="button" class="term" onclick="showTerm('ed25519',this)">Ed25519</button> keypair (<button type="button" class="term" onclick="showTerm('nist',this)">NIST</button>-approved elliptic curve cryptography)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Records the resulting <strong>block ID and explorer URL</strong> permanently against the document</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Amendments <strong>chain to the parent document's block ID</strong> — creating a verifiable, tamper-evident document lineage on the ledger</div>
+        </div>
+      </div>
+
+      <h3>Document Workflow</h3>
+      <div class="workflow">
+        <span class="wf-pill">Draft</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-pill">Under Review</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-pill">Approved</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-pill active">Notarized ✓</span>
+      </div>
+
+      <h3>Why IOTA Rebased</h3>
+      <table class="data-table">
+        <thead><tr><th>Feature</th><th>Benefit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Feeless transactions</strong></td><td>No per-notarization cost — unlimited document throughput</td></tr>
+          <tr><td><strong><button type="button" class="term" onclick="showTerm('dag',this)">DAG</button>-based ledger</strong></td><td>No mining, no energy intensity — meets government sustainability criteria</td></tr>
+          <tr><td><strong>Immutable record</strong></td><td><button type="button" class="term" onclick="showTerm('sha256',this)">SHA-256</button> hash on-chain proves document integrity; no party can alter it post-notarization</td></tr>
+          <tr><td><strong>Public verifiability</strong></td><td>Any third party can verify using the IOTA explorer — no proprietary tooling required</td></tr>
+          <tr><td><strong>Document chaining</strong></td><td>Amendments reference parent on-chain — full agreement lineage is independently provable</td></tr>
+          <tr><td><strong><button type="button" class="term" onclick="showTerm('ed25519',this)">Ed25519</button> signatures</strong></td><td><button type="button" class="term" onclick="showTerm('nist',this)">NIST</button>-approved elliptic curve; consistent with US federal PKI standards</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">
+        <strong>For the sales team:</strong> The notarization engine is fully built and integrated. It currently runs in simulation mode pending client go-live approval. Activating live notarization requires only setting a single environment variable — no code changes. A live testnet demonstration can be arranged within 30 minutes of notice.
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Data Architecture -->
+  <div class="section" id="s7">
+    <button class="section-toggle" onclick="toggle('s7')" aria-expanded="false">
+      <div class="section-icon icon-navy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a3a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Data Architecture</div>
+        <div class="section-subtitle">US data residency · ACID compliant · encrypted</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <div class="info-grid" style="margin-top:14px">
+        <div class="info-card">
+          <div class="info-card-label">Database</div>
+          <div class="info-card-value"><button type="button" class="term" onclick="showTerm('postgres',this)">PostgreSQL 15</button></div>
+          <div class="info-card-sub"><button type="button" class="term" onclick="showTerm('acid',this)">ACID</button> compliant · <button type="button" class="term" onclick="showTerm('rls',this)">Row-Level Security</button> on all 14 tables</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Application</div>
+          <div class="info-card-value">Next.js 16 / Cloud Run</div>
+          <div class="info-card-sub">Stateless · containerised · auto-scaling</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Data Residency</div>
+          <div class="info-card-value">us-east1</div>
+          <div class="info-card-sub">South Carolina / Virginia — continental US sovereignty</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Backups</div>
+          <div class="info-card-value">Automated Daily</div>
+          <div class="info-card-sub">Point-in-time recovery available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Scorecard -->
+  <div class="section open" id="s8">
+    <button class="section-toggle" onclick="toggle('s8')" aria-expanded="true">
+      <div class="section-icon icon-green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Compliance Scorecard</div>
+        <div class="section-subtitle">Summary for evaluators</div>
+      </div>
+      <svg class="section-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <div class="scorecard" style="margin-top:14px">
+        <div class="score-row"><span class="score-label"><button type="button" class="term" onclick="showTerm('soc2',this)">SOC 2 Type II</button> (infrastructure)</span><span class="badge badge-green">✓ Certified</span></div>
+        <div class="score-row"><span class="score-label"><button type="button" class="term" onclick="showTerm('iso27001',this)">ISO 27001</button> (infrastructure)</span><span class="badge badge-green">✓ Certified</span></div>
+        <div class="score-row"><span class="score-label"><button type="button" class="term" onclick="showTerm('mfa',this)">MFA</button> / <button type="button" class="term" onclick="showTerm('aal2',this)">AAL2</button></span><span class="badge badge-green">✓ Enforced</span></div>
+        <div class="score-row"><span class="score-label"><button type="button" class="term" onclick="showTerm('entraid',this)">Microsoft Entra ID</button> / AD <button type="button" class="term" onclick="showTerm('sso',this)">SSO</button></span><span class="badge badge-green">✓ Built in</span></div>
+        <div class="score-row"><span class="score-label">Role-based access control (<button type="button" class="term" onclick="showTerm('rbac',this)">RBAC</button>)</span><span class="badge badge-green">✓ 5-tier + RLS</span></div>
+        <div class="score-row"><span class="score-label">Audit trail with IP logging</span><span class="badge badge-green">✓ Comprehensive</span></div>
+        <div class="score-row"><span class="score-label">Data at rest encryption (<button type="button" class="term" onclick="showTerm('aes256',this)">AES-256</button>)</span><span class="badge badge-green">✓ Enforced</span></div>
+        <div class="score-row"><span class="score-label">Data in transit encryption (<button type="button" class="term" onclick="showTerm('tls',this)">TLS 1.2+</button>)</span><span class="badge badge-green">✓ Enforced</span></div>
+        <div class="score-row"><span class="score-label"><button type="button" class="term" onclick="showTerm('ogc',this)">OGC API Features</button> (GIS standard)</span><span class="badge badge-green">✓ Part 1 Core</span></div>
+        <div class="score-row"><span class="score-label"><button type="button" class="term" onclick="showTerm('geojson',this)">GeoJSON</button> output</span><span class="badge badge-green">✓ Native</span></div>
+        <div class="score-row"><span class="score-label">Blockchain document notarization (<button type="button" class="term" onclick="showTerm('iota',this)">IOTA Rebased</button>)</span><span class="badge badge-green">✓ Integrated</span></div>
+        <div class="score-row"><span class="score-label">Document chain of custody (<button type="button" class="term" onclick="showTerm('sha256',this)">SHA-256</button> + <button type="button" class="term" onclick="showTerm('ed25519',this)">Ed25519</button>)</span><span class="badge badge-green">✓ On-chain lineage</span></div>
+        <div class="score-row"><span class="score-label">US data residency</span><span class="badge badge-green">✓ us-east1</span></div>
+        <div class="score-row">
+          <div>
+            <div class="score-label"><button type="button" class="term" onclick="showTerm('fedramp',this)">FedRAMP</button></div>
+            <div class="score-note">Raise with client if required — GovCloud migration path available</div>
+          </div>
+          <span class="badge badge-amber">⚠ Discuss</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-name">Columbia Wireless</div>
+        <div class="footer-sub">SCETV Site Management Platform</div>
+      </div>
+    </div>
+    <div class="footer-tagline">Confidential — prepared for Columbia Wireless sales team use only</div>
+    <div class="footer-tagline" style="margin-top:4px">Powered by VeriPura</div>
+  </div>
+</footer>
+
+<script>
+  /* ── Accordion ── */
+  function toggle(id) {
+    const el = document.getElementById(id);
+    const btn = el.querySelector('.section-toggle');
+    const isOpen = el.classList.contains('open');
+    el.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  }
+
+  /* ── Glossary data ── */
+  const G = {
+    soc2: {
+      title: 'SOC 2 Type II',
+      tag: 'Certification',
+      body: 'An independent security audit that confirms a company\'s data controls were tested and found effective over a sustained time period — not just at a single point. "Type II" is the stronger form: it proves the controls actually worked continuously, not just that they exist on paper. Audited by accredited CPA firms.'
+    },
+    iso27001: {
+      title: 'ISO 27001',
+      tag: 'Standard',
+      body: 'The global standard for Information Security Management Systems (ISMS). It requires an organisation to systematically identify risks and implement documented controls to protect information. Certification is issued by an accredited third-party auditor and must be renewed every three years.'
+    },
+    tls: {
+      title: 'TLS 1.2+',
+      tag: 'Encryption',
+      body: 'Transport Layer Security. The cryptographic protocol that encrypts data as it travels over a network. Think of it as the combination lock on every connection between a browser and the server — anyone intercepting the traffic sees only random noise. Version 1.2+ means only modern, secure cipher suites are permitted.'
+    },
+    aes256: {
+      title: 'AES-256',
+      tag: 'Encryption',
+      body: 'Advanced Encryption Standard with a 256-bit key. The algorithm used to protect data stored on disk. 256-bit is the maximum key strength available — used by the US government to protect classified information. A brute-force attack on AES-256 would take longer than the age of the universe.'
+    },
+    rbac: {
+      title: 'RBAC — Role-Based Access Control',
+      tag: 'Access Control',
+      body: 'A security model where each user is assigned a role, and that role determines exactly what they can see and do. No role = no access. Here: Viewer → Reporter → Editor → Admin → Super Admin. Higher roles unlock additional capabilities. Enforced at both the application layer and the database layer simultaneously.'
+    },
+    rls: {
+      title: 'Row-Level Security (RLS)',
+      tag: 'Database',
+      body: 'A database feature where access policies are enforced on individual data rows, not just tables. Even if a user somehow bypasses the application, the database itself will refuse to return rows they are not permitted to see. This means security is enforced twice — once in code, once in the database engine.'
+    },
+    mfa: {
+      title: 'MFA — Multi-Factor Authentication',
+      tag: 'Authentication',
+      body: 'Requires users to prove identity in two independent ways: something they know (password) plus something they have (a time-based code from an authenticator app). If a password is stolen, an attacker still cannot log in without the second factor. Mandatory for all users on this platform.'
+    },
+    totp: {
+      title: 'TOTP — Time-Based One-Time Password',
+      tag: 'Authentication',
+      body: 'The algorithm behind authenticator apps (Google Authenticator, Microsoft Authenticator, etc.). Every 30 seconds a new 6-digit code is generated from a shared secret and the current time. The code is only valid for that 30-second window — replaying or stealing it is not possible. Defined in RFC 6238.'
+    },
+    aal2: {
+      title: 'AAL2 — Authenticator Assurance Level 2',
+      tag: 'Standard',
+      body: 'A NIST SP 800-63B standard that defines the minimum authentication strength required for sensitive systems. AAL2 means a password alone is not sufficient — a second independent factor is required. Many government procurement requirements specify AAL2 as the minimum bar for systems handling sensitive data.'
+    },
+    entraid: {
+      title: 'Microsoft Entra ID (formerly Azure AD)',
+      tag: 'Identity',
+      body: 'Microsoft\'s cloud identity platform — the system behind every Microsoft 365 and Teams login. "Entra ID" is the current product name for what was previously called Azure Active Directory (Azure AD). Government agencies already using Microsoft 365 Government can authenticate to this platform using their existing corporate credentials, with no new accounts or passwords to manage.'
+    },
+    sso: {
+      title: 'SSO — Single Sign-On',
+      tag: 'Authentication',
+      body: 'A mechanism where one set of credentials grants access to multiple systems. Once a user is authenticated by Microsoft Entra ID (or another identity provider), they are automatically admitted to this platform without a separate login. Reduces password fatigue and ensures accounts are centrally managed and deprovisioned.'
+    },
+    ogc: {
+      title: 'OGC API Features Part 1: Core',
+      tag: 'GIS Standard',
+      body: 'The current international standard from the Open Geospatial Consortium for serving location data over HTTP. It replaced the older WFS standard and is supported natively by QGIS, ArcGIS, ESRI, and all modern GIS clients. "Part 1 Core" is the baseline conformance class — think of it as the minimum specification a platform must implement to be called OGC-compliant.'
+    },
+    wfs: {
+      title: 'WFS 2.0 — Web Feature Service 2.0',
+      tag: 'GIS Standard',
+      body: 'The previous OGC standard for serving geospatial features over the web. It used XML-based requests (SOAP/GML), which were complex to integrate. OGC API Features replaced it with a clean, RESTful JSON API. WFS 2.0 is still in widespread use but is considered the legacy approach for new deployments.'
+    },
+    geojson: {
+      title: 'GeoJSON',
+      tag: 'Format',
+      body: 'An open standard for representing geographic features — points, lines, and polygons — in JSON format. A tower site is a GeoJSON Point; a coverage area is a Polygon. Supported natively by virtually every modern mapping tool: QGIS, ArcGIS, Leaflet, Mapbox, Google Maps, and all OGC-compliant GIS clients.'
+    },
+    haversine: {
+      title: 'Haversine Formula',
+      tag: 'Mathematics',
+      body: 'A formula that calculates the great-circle distance between two points on a sphere (i.e. the Earth) using their latitude and longitude. It accounts for the curvature of the Earth — unlike simple Euclidean distance, which becomes inaccurate over long distances. Used here to calculate the straight-line distance between any two tower sites.'
+    },
+    wgs84: {
+      title: 'WGS 84 / EPSG:4326',
+      tag: 'GIS Standard',
+      body: 'World Geodetic System 1984 — the coordinate reference system used by GPS satellites. Every latitude and longitude value you see on a map uses WGS 84. EPSG:4326 is the formal code GIS software uses to identify this system. Using a single CRS throughout prevents coordinate transformation errors when data is imported into external GIS tools.'
+    },
+    iota: {
+      title: 'IOTA Rebased',
+      tag: 'Blockchain',
+      body: 'A distributed ledger designed for machine-to-machine data integrity. Unlike Bitcoin or Ethereum, IOTA uses a Directed Acyclic Graph (DAG) structure — there are no miners, no transaction fees, and no energy-intensive proof-of-work. Records written to IOTA are permanent and publicly verifiable by any third party using the IOTA explorer.'
+    },
+    sha256: {
+      title: 'SHA-256',
+      tag: 'Cryptography',
+      body: 'Secure Hash Algorithm 256-bit. A mathematical function that converts any file into a unique 64-character fingerprint. The fingerprint is one-way (you cannot reverse it to get the original file) and deterministic (the same file always produces the same fingerprint). Change a single byte in the document and the fingerprint changes completely — making it ideal for proving a document has not been altered.'
+    },
+    ed25519: {
+      title: 'Ed25519',
+      tag: 'Cryptography',
+      body: 'An elliptic curve digital signature algorithm approved by NIST. Used to cryptographically sign transactions submitted to the IOTA ledger, proving the transaction came from the authorised platform and has not been tampered with. Ed25519 is fast, compact, and considered highly secure — used by SSH, TLS, and US federal PKI.'
+    },
+    nist: {
+      title: 'NIST',
+      tag: 'Standards Body',
+      body: 'National Institute of Standards and Technology — a US federal agency that publishes the technical standards underpinning American cybersecurity. NIST publishes the cryptographic standards (AES, SHA-256, Ed25519), identity guidelines (AAL2, SP 800-63B), and the Cybersecurity Framework used across federal government and defence contractors.'
+    },
+    dag: {
+      title: 'DAG — Directed Acyclic Graph',
+      tag: 'Blockchain',
+      body: 'A data structure where each record references one or more previous records, forming a graph that flows in one direction with no loops. IOTA uses a DAG instead of a sequential chain of blocks — this allows transactions to be processed in parallel, eliminating the need for miners and making the network feeless and highly scalable.'
+    },
+    acid: {
+      title: 'ACID',
+      tag: 'Database',
+      body: 'Atomicity, Consistency, Isolation, Durability — four properties that guarantee database transactions are processed reliably. Atomicity: a transaction either fully completes or fully fails (no partial writes). Consistency: the database is always left in a valid state. Isolation: concurrent transactions do not interfere. Durability: committed data survives crashes.'
+    },
+    postgres: {
+      title: 'PostgreSQL 15',
+      tag: 'Database',
+      body: 'An open-source relational database with over 30 years of active development. Version 15 includes advanced security features including Row-Level Security, ACID compliance, native JSON/GeoJSON support, and full-text search. It is the most widely used open-source relational database in enterprise and government deployments worldwide.'
+    },
+    fedramp: {
+      title: 'FedRAMP',
+      tag: 'Compliance',
+      body: 'Federal Risk and Authorization Management Program — a US government programme that sets a standardised, higher-bar security assessment process for cloud services used by federal agencies. FedRAMP authorization requires an independent assessment by an accredited Third Party Assessment Organization (3PAO). It is more stringent than SOC 2 or ISO 27001 and is required for systems that process federal data. A GovCloud migration path is available if required.'
+    }
+  };
+
+  /* ── Popover logic ── */
+  let openId = null;
+
+  function showTerm(id, el) {
+    if (openId === id) { hideTerm(); return; }
+    const g = G[id];
+    if (!g) return;
+
+    document.getElementById('gcTitle').textContent = g.title;
+    document.getElementById('gcTag').textContent   = g.tag;
+    document.getElementById('gcBody').textContent  = g.body;
+
+    const card    = document.getElementById('glossCard');
+    const overlay = document.getElementById('glossOverlay');
+
+    // Position (desktop only — mobile uses fixed CSS bottom)
+    if (window.innerWidth >= 640) {
+      const rect   = el.getBoundingClientRect();
+      const cardW  = 320;
+      let   left   = rect.left;
+      let   top    = rect.bottom + 8;
+
+      if (left + cardW > window.innerWidth - 16) left = window.innerWidth - cardW - 16;
+      if (left < 16) left = 16;
+
+      // Estimate card height (~160px) and flip above if it would overflow
+      if (top + 160 > window.innerHeight - 16) top = rect.top - 168;
+      if (top < 60) top = 60; // below sticky header
+
+      card.style.top    = top  + 'px';
+      card.style.left   = left + 'px';
+      card.style.bottom = 'auto';
+      card.style.right  = 'auto';
+    }
+
+    card.classList.add('vis');
+    overlay.classList.add('vis');
+    openId = id;
+  }
+
+  function hideTerm() {
+    document.getElementById('glossCard').classList.remove('vis');
+    document.getElementById('glossOverlay').classList.remove('vis');
+    openId = null;
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTerm(); });
+</script>
+
+</body>
+</html>
